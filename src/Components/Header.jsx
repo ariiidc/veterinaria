@@ -1,0 +1,14 @@
+import logo from '../assets/logo.webp'
+const Header = () => {
+    return (
+        <div className='bg-gray-800'>
+          <nav className='container mx-auto  flex justify-between px-5 items-center text-white'>
+            <img width="75" className=" rounded-full my-4 "src={logo}></img>
+            <p className='text-xl rounded-xl px-4 py-2 transition delay-150 duration-100 [&:hover]:bg-cyan-950 '>Inicio</p>
+            <p className='text-xl rounded-xl px-4 py-2 transition delay-150 duration-100 [&:hover]:bg-cyan-950 '>Galeria</p>
+          </nav>  
+        </div>
+    );
+};
+
+export default Header;
