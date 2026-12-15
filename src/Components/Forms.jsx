@@ -1,5 +1,5 @@
 import { useForm } from "react-hook-form";
-const Forms = () => {
+const Forms = ({hacerTurno}) => {
   const {
     register,
     handleSubmit,
@@ -15,26 +15,12 @@ const Forms = () => {
   const minuto = String(ahora.getMinutes()).padStart(2, "0");
   const tiempo = `${hora}:${minuto}`;
   const fechaElegida = watch("fecha");
-  const guardado = localStorage.getItem("turnos");
-  const turnos = guardado === null ? [] : JSON.parse(guardado);
-  function hacerTurno(datos) {
-    const existe = turnos.some((turno) => {
-      return turno.fecha === datos.fecha && turno.hora == datos.hora;
-    });
-    if (existe) {
-      alert("Lo siento ese turno ya esta ocupado");
-    } else {
-      turnos.push(datos);
-      localStorage.setItem("turnos", JSON.stringify(turnos));
-      alert("tus turno ha sido reservado");
-    }
-  }
   return (
     <div className="text-white flex min-h-screen flex-col p-5 justify-center">
       <form
         className="gap-4  bg-gray-800 rounded-2xl p-5 text-l justify-center items-center"
         onSubmit={handleSubmit(
-          (datos) => hacerTurno(datos),
+          (turno) => hacerTurno(turno),
           (errores) => {
             if (
               Object.values(errores).some((error) => error.type === "required")
@@ -173,6 +159,7 @@ const Forms = () => {
       </form>
     </div>
   );
-};
+}
+
 
 export default Forms;
